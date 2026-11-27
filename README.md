@@ -6,9 +6,9 @@ India mandates qualifying companies to spend **2% of average net profits** on CS
 
 Yet **3.7 million+ registered NGOs** (DARPAN Portal) compete for this funding - and the vast majority lose out because they can't afford compliance teams, grant writers, or legal advisors.
 
-**NidhiAI automates the entire CSR funding lifecycle** - from document verification to grant discovery to proposal generation - using a multi-agent AI system built entirely on AWS.
+**NidhiAI automates the CSR funding workflow**, from document verification and grant discovery to proposal drafting, using a multi-agent AI system built on AWS.
 
-🔗 **Live Demo**: [nidhi-ai.vercel.app](https://nidhi-ai.vercel.app)
+> *Note: Built for AI for Bharat Hackathon 2026. The hosted AWS backend is currently offline after the hackathon AWS account was closed; full infrastructure scripts and backend/frontend code are included below.*
 
 ---
 
@@ -61,7 +61,7 @@ All orchestrated by the **Bedrock Supervisor Pattern** - the Supervisor agent ro
 |---------|---------|
 | **Amazon Bedrock Agents** | Multi-agent orchestration using Supervisor Pattern (1 supervisor + 4 sub-agents) |
 | **Amazon Bedrock Knowledge Bases** | 3 RAG knowledge bases - CSR laws, corporate CSR opportunities, proposal templates |
-| **Anthropic Claude 3.5 Sonnet** (via Bedrock) | Primary foundation model for compliance reasoning and proposal generation |
+| **Anthropic Claude (Sonnet / Haiku via Bedrock)** | Foundation models for compliance reasoning, proposal drafting, and report generation |
 | **Amazon Nova Lite** (via Bedrock) | Cost-effective model for grant matching and impact reports |
 | **Amazon Titan Text Embeddings V2** | Text-to-vector embeddings for semantic search across all 3 knowledge bases |
 | **Amazon Textract** | OCR + form extraction on scanned government certificates (12A, 80G, CSR-1) |
@@ -112,9 +112,10 @@ NidhiAi/
 │   ├── kb_csr_opportunities/   # Knowledge Base: Corporate CSR programs
 │   └── kb_winning_proposals/   # Knowledge Base: Sample grant proposals
 ├── infra/                      # AWS infrastructure setup scripts
-├── agent_system_prompts.md     # Production system prompts for all 5 Bedrock Agents
-├── design.md                   # Technical design document
-└── requirements.md             # Product requirements specification
+└── docs/
+    ├── design.md               # Technical design document
+    ├── requirements.md         # Product requirements specification
+    └── agent_system_prompts.md # System prompts for all 5 Bedrock Agents
 ```
 
 ---
@@ -166,7 +167,7 @@ NEXT_PUBLIC_SUPERVISOR_AGENT_ID=<your-agent-id>
 | Frontend | Next.js 16, React 19, TailwindCSS |
 | Backend | AWS Lambda (Python 3.12) |
 | AI/ML | Amazon Bedrock Agents, Textract, Titan Embeddings V2 |
-| Models | Claude 4.6 Sonnet, Amazon Nova Lite |
+| Models | Anthropic Claude (Sonnet / Haiku), Amazon Nova Lite |
 | Database | DynamoDB, OpenSearch Serverless |
 | Auth | Amazon Cognito |
 | Hosting | Vercel (frontend), AWS (backend) |
